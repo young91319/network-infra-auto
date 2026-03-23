@@ -1,0 +1,1741 @@
+2026-03-23 18:06:15,418 -  nornir.core -     INFO -        run() - Running task 'change_hostname' with args {} on 2 hosts
+2026-03-23 18:06:25,432 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'change_hostname' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/task_runners/change_hostname_runner.py", line 104, in change_hostname
+    conn = task.host.get_connection("netmiko", task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+2026-03-23 18:06:25,433 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'change_hostname' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/task_runners/change_hostname_runner.py", line 104, in change_hostname
+    conn = task.host.get_connection("netmiko", task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+2026-03-23 18:41:15,833 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 18:41:25,858 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_specific_config' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/ci_utils/tasks/run_config.py", line 22, in napalm_apply_specific_config
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:41:25,858 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_specific_config' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/ci_utils/tasks/run_config.py", line 22, in napalm_apply_specific_config
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:43:10,814 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:43:20,838 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:43:20,839 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:43:21,309 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:43:31,328 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:43:31,329 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:51:30,641 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:51:40,667 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:51:40,667 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:51:41,137 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:51:51,158 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:51:51,159 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:52:24,334 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:52:34,357 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:52:34,358 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:52:34,770 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:52:44,781 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 18:52:44,782 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:53:12,616 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 18:53:22,640 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 18:53:22,641 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 19:28:07,238 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:28:07,693 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:28:08,191 -  nornir.core -  WARNING -        run() - Task 'task' has not been run – 0 hosts selected
+2026-03-23 19:28:08,673 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 19:28:26,547 -  nornir.core -  WARNING -        run() - Task 'task' has not been run – 0 hosts selected
+2026-03-23 19:28:41,293 -  nornir.core -     INFO -        run() - Running task 'task' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:30:22,808 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:30:23,259 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:30:23,684 -  nornir.core -     INFO -        run() - Running task 'task' with args {'dry_run': True} on 2 hosts
+2026-03-23 19:30:24,147 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 20:11:40,919 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 20:11:41,431 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 20:11:41,874 -  nornir.core -     INFO -        run() - Running task 'task' with args {'dry_run': True} on 2 hosts
+2026-03-23 20:11:42,320 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 20:13:00,401 -  nornir.core -     INFO -        run() - Running task 'change_hostname' with args {} on 2 hosts
+2026-03-23 20:13:10,428 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'change_hostname' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/task_runners/change_hostname_runner.py", line 104, in change_hostname
+    conn = task.host.get_connection("netmiko", task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+2026-03-23 20:13:10,429 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'change_hostname' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/task_runners/change_hostname_runner.py", line 104, in change_hostname
+    conn = task.host.get_connection("netmiko", task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_netmiko/connections/netmiko.py", line 59, in open
+    connection = ConnectHandler(**parameters)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+2026-03-23 20:13:10,998 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': False} on 2 hosts
+2026-03-23 20:13:11,566 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': False} on 2 hosts
+2026-03-23 20:13:12,073 -  nornir.core -     INFO -        run() - Running task 'task' with args {'dry_run': False} on 2 hosts
+2026-03-23 20:13:12,577 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 20:14:20,137 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': False} on 2 hosts
+2026-03-23 20:16:26,462 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 20:16:36,487 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_ios 192.168.56.11:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.11
+
+2026-03-23 20:16:36,487 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1146, in establish_connection
+    self.remote_conn_pre.connect(**ssh_connect_params)
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/paramiko/client.py", line 384, in connect
+    sock.connect(addr)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 500, in _open
+    self.establish_connection()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1168, in establish_connection
+    raise NetmikoTimeoutException(msg)
+netmiko.exceptions.NetmikoTimeoutException: TCP connection to device failed.
+
+Common causes of this problem are:
+1. Incorrect hostname or IP address.
+2. Wrong TCP port.
+3. Intermediate firewall blocking access.
+
+Device settings: cisco_nxos 192.168.56.12:22
+
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 123, in _netmiko_open
+    raise ConnectionException("Cannot connect to {}".format(self.hostname))
+napalm.base.exceptions.ConnectionException: Cannot connect to 192.168.56.12
+
+2026-03-23 20:22:11,417 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 20:22:31,669 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 21, in session_preparation
+    self.set_base_prompt()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 35, in set_base_prompt
+    base_prompt = super().set_base_prompt(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1405, in set_base_prompt
+    prompt = self.find_prompt(delay_factor=delay_factor, pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1437, in find_prompt
+    prompt = self.read_until_pattern(pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '(?:\\#|>)' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 20:22:41,611 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_nxos.py", line 14, in session_preparation
+    self._test_channel_read(pattern=r"[>#]")
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1244, in _test_channel_read
+    return self.read_until_pattern(pattern=pattern, read_timeout=20)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '[>#]' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 20:43:12,563 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': False} on 2 hosts
+2026-03-23 20:43:32,847 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 21, in session_preparation
+    self.set_base_prompt()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 35, in set_base_prompt
+    base_prompt = super().set_base_prompt(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1405, in set_base_prompt
+    prompt = self.find_prompt(delay_factor=delay_factor, pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1437, in find_prompt
+    prompt = self.read_until_pattern(pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '(?:\\#|>)' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 20:43:42,815 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_nxos.py", line 14, in session_preparation
+    self._test_channel_read(pattern=r"[>#]")
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1244, in _test_channel_read
+    return self.read_until_pattern(pattern=pattern, read_timeout=20)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '[>#]' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 21:02:03,317 -  nornir.core -  WARNING -        run() - Task 'task' has not been run – 0 hosts selected
+2026-03-23 23:05:27,703 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_config_to_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 23:05:47,986 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 21, in session_preparation
+    self.set_base_prompt()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 35, in set_base_prompt
+    base_prompt = super().set_base_prompt(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1405, in set_base_prompt
+    prompt = self.find_prompt(delay_factor=delay_factor, pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1437, in find_prompt
+    prompt = self.read_until_pattern(pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '(?:\\#|>)' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 23:05:57,925 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_config_to_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_apply_config_to_devices.py", line 60, in napalm_apply_config_to_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_nxos.py", line 14, in session_preparation
+    self._test_channel_read(pattern=r"[>#]")
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1244, in _test_channel_read
+    return self.read_until_pattern(pattern=pattern, read_timeout=20)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '[>#]' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 23:05:58,417 -  nornir.core -     INFO -        run() - Running task 'napalm_sync_config_from_devices' with args {'dry_run': True} on 2 hosts
+2026-03-23 23:06:18,661 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 21, in session_preparation
+    self.set_base_prompt()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 35, in set_base_prompt
+    base_prompt = super().set_base_prompt(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1405, in set_base_prompt
+    prompt = self.find_prompt(delay_factor=delay_factor, pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1437, in find_prompt
+    prompt = self.read_until_pattern(pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '(?:\\#|>)' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 23:06:28,613 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_sync_config_from_devices' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/nornir_tasks/napalm_sync_config_from_devices.py", line 45, in napalm_sync_config_from_devices
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_nxos.py", line 14, in session_preparation
+    self._test_channel_read(pattern=r"[>#]")
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1244, in _test_channel_read
+    return self.read_until_pattern(pattern=pattern, read_timeout=20)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '[>#]' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 23:06:29,062 -  nornir.core -  WARNING -        run() - Task 'task' has not been run – 0 hosts selected
+2026-03-23 23:06:29,514 -  nornir.core -     INFO -        run() - Running task 'napalm_apply_specific_config' with args {'configs': ['hostname test-router']} on 2 hosts
+2026-03-23 23:06:49,756 - nornir.core.task -    ERROR -      start() - Host 'router-old': task 'napalm_apply_specific_config' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/ci_utils/tasks/run_config.py", line 22, in napalm_apply_specific_config
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/ios/ios.py", line 172, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 21, in session_preparation
+    self.set_base_prompt()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_ios.py", line 35, in set_base_prompt
+    base_prompt = super().set_base_prompt(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1405, in set_base_prompt
+    prompt = self.find_prompt(delay_factor=delay_factor, pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1437, in find_prompt
+    prompt = self.read_until_pattern(pattern=pattern)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '(?:\\#|>)' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+
+2026-03-23 23:06:59,710 - nornir.core.task -    ERROR -      start() - Host 'switch-old': task 'napalm_apply_specific_config' failed with traceback:
+Traceback (most recent call last):
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/task.py", line 98, in start
+    r = self.task(self, **self.params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/src/infra_auto/ci_utils/tasks/run_config.py", line 22, in napalm_apply_specific_config
+    conn = task.host.get_connection(CONNECTION_NAME, task.nornir.config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 476, in get_connection
+    self.open_connection(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir/core/inventory.py", line 528, in open_connection
+    conn_obj.open(
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/nornir_napalm/plugins/connections/__init__.py", line 57, in open
+    connection.open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/nxos_ssh/nxos_ssh.py", line 453, in open
+    self.device = self._netmiko_open(
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/napalm/base/base.py", line 114, in _netmiko_open
+    self._netmiko_device = ConnectHandler(
+                           ^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/ssh_dispatcher.py", line 460, in ConnectHandler
+    return ConnectionClass(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 495, in __init__
+    self._open()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 501, in _open
+    self._try_session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 997, in _try_session_preparation
+    self.session_preparation()
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/cisco/cisco_nxos.py", line 14, in session_preparation
+    self._test_channel_read(pattern=r"[>#]")
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 1244, in _test_channel_read
+    return self.read_until_pattern(pattern=pattern, read_timeout=20)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/young0319/network-infra-auto/.venv/lib/python3.11/site-packages/netmiko/base_connection.py", line 755, in read_until_pattern
+    raise ReadTimeout(msg)
+netmiko.exceptions.ReadTimeout: 
+
+Pattern not detected: '[>#]' in output.
+
+Things you might try to fix this:
+1. Adjust the regex pattern to better identify the terminating string. Note, in
+many situations the pattern is automatically based on the network device's prompt.
+2. Increase the read_timeout to a larger value.
+
+You can also look at the Netmiko session_log or debug log for more information.
+
+
+

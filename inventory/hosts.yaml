@@ -1,15 +1,19 @@
 router-old:
-  hostname: 192.168.56.11
+  hostname: 172.28.0.11
+  port: 2222
   platform: ios
   groups:
     - routers
+    - c8k
   data:
     os_version: "15.2"
 
 switch-old:
-  hostname: 192.168.56.12
+  hostname: 172.28.0.12
+  port: 2222
   platform: nxos_ssh
   groups:
     - switches
+    - n9k
   data:
     os_version: "9.3"

@@ -3,3 +3,12 @@ routers:
 
 switches:
   data: {}
+
+c8k:
+  data: {}
+
+n9k:
+  data: {}
+
+xrv:
+  data: {}
