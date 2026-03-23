@@ -1,0 +1,6 @@
+task: change_hostname
+hosts:
+  - host: router-old
+    new: router-prod
+  - host: switch-old
+    new: switch-prod
